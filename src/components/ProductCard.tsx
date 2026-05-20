@@ -1,0 +1,58 @@
+import { Link } from "react-router-dom";
+
+import type { Product } from "../types/product";
+
+interface ProductCardProps {
+  product: Product
+}
+
+const ProductCard = ({ product }: ProductCardProps) => {
+  return(
+    <>
+      <Link to={`/product/${product.id}`}>
+        <article className="bg-white rounded-3xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 hover:translate-y-1 h-full flex flex-col">
+
+          {/*Product Image*/}
+          <div className="h-56 flex items-center justify-center mb-6">
+            <img 
+              src={product.image}
+              alt={product.title}
+              className="h-full object-contain"
+            />
+          </div>
+
+          {/*Product Info*/}
+          <div className="flex flex-col flex-1">
+            <span className="text-sm text-pink-500 font-medium capitalize mb-2">
+              {product.category}
+            </span>
+
+            <h3 className="font-semibold text-lg text-zinc-800 line-clamp-2 mb-3">
+              {product.title}
+            </h3>
+
+            <div className="mt-auto"> 
+              <div className="flex items-center gap-2 mb-3">
+                <span className="text-yellow-500">
+                  ★
+                </span>
+
+                <span className="text-sm text-zinc-500">
+                  {product.rating.rate} ({product.rating.count})
+                </span>
+              </div>
+
+              <p className="text-2xl font-bold text-zinc-900">
+                ${product.price}
+              </p>
+            </div>
+
+          </div>
+
+        </article>
+      </Link>
+    </>
+  )
+}
+
+export default ProductCard
