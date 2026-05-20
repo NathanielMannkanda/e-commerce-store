@@ -5,12 +5,16 @@ import Home from './pages/Home'
 import Cart from './pages/Cart'
 import ProductDetails from './pages/ProductDetails'
 import NotFound from './pages/NotFound'
+import Navbar from './components/Navbar'
 
 function App() {
 
   return (
     <BrowserRouter>
       <main className='min-h-screen bg-pink-50 text-zinc-800'>
+
+        <Navbar />
+
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/cart" element={<Cart />} />
