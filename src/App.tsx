@@ -1,12 +1,24 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
 import './App.css'
 import Home from './pages/Home'
+import Cart from './pages/Cart'
+import ProductDetails from './pages/ProductDetails'
+import NotFound from './pages/NotFound'
 
 function App() {
 
   return (
-    <main className='min-h-screen bg-zinc-950'>
-      <Home />
-    </main>
+    <BrowserRouter>
+      <main className='min-h-screen bg-pink-50 text-zinc-800'>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/product:id" element={<ProductDetails />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
   )
 }
 
