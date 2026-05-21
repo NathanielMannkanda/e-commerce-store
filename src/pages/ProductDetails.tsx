@@ -5,10 +5,12 @@ import { useParams } from "react-router-dom"
 import type { Product } from "../types/product"
 
 import { getProductById } from "../services/productService"
+import { useCart } from "../context/CartContect"
 
 
 const ProductDetails = () => {
   const { id } = useParams()
+  const { addToCart } = useCart()
 
   const [product, setProduct] = useState<Product | null>(null)
 
@@ -96,6 +98,7 @@ const ProductDetails = () => {
 
           {/* Add To Cart */}
           <button
+            onClick={() => addToCart(safeProduct)}
             className="
               bg-pink-500
               hover:bg-pink-600

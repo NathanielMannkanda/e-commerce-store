@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
+import { useCart } from '../context/CartContect'
 
 const Navbar = () => {
+  const { cartItems } = useCart()
+
   return(
     <header className='bg-white shadow-sm border-b border-pink-100'>
       <nav className='max-w-7xl mx-auto px-6 py-4  flex items-center justify-between gap-6'>
@@ -26,7 +29,7 @@ const Navbar = () => {
           to="/cart"
           className='bg-pink-500 hover:bg-pink-600 transition text-white px-5 py-2.5 rounded-full font-medium'
         >
-          Cart
+          Cart ({cartItems.length})
         </Link>
 
 
