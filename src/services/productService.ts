@@ -12,3 +12,17 @@ export const getAllProducts = async (): Promise<Product[]> => {
   return response.json()
 }
 
+export const getProductById = async (
+  id: string
+): Promise<Product> => {
+  const response = await fetch(
+    `${BASE_URL}/products/${id}`
+  )
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch product')
+  }
+
+  return response.json()
+}
+

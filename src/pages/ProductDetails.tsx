@@ -1,8 +1,118 @@
+import { useEffect, useState } from "react"
+
+import { useParams } from "react-router-dom"
+
+import type { Product } from "../types/product"
+
+import { getProductById } from "../services/productService"
+
+
 const ProductDetails = () => {
-  return (
-    <div className="p-10 text-3xl">
-      Product Details Page
+  const { id } = useParams()
+
+  const [product, setProduct] = useState<Product | null>(null)
+
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        if (!id) return
+
+        const data = await getProductById(id)
+
+        setProduct(data)
+      }catch(error){
+        console.error(error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProduct()
+  }, [id])
+
+  if (loading){
+    return(
+    <div className="p-10 text-lg text-zinc-500">
+      Loading product...
     </div>
+    )
+  }
+
+  if (!product){
+    return(
+    <div className="p-10 text-lg text-zinc-500">
+      Product not found
+    </div>
+    )
+  }
+
+  const safeProduct = product
+
+  return (
+    <section className="max-w-7xl mx-auto px-6 py-12">
+      <div className="bg-white rounded-3xl shadow-sm p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <img 
+            src={safeProduct.image}
+            alt={safeProduct.title}
+            className="h-100 object-contain"
+          />
+        </div>
+
+        {/*Product info */}
+        <div className="flex flex-col">
+          <span className=" text-pink-500 font-medium capitalize mb-4">
+            {safeProduct.category}
+          </span>
+
+          <h1 className="text-4xl font-bold text-zinc-800 mb-6">
+            {safeProduct.title}
+          </h1>
+
+          {/*Rating*/}
+          <div className="flex items-center gap-2 mb-6">
+            <span className="text-yellow-500 text-xl">
+              ★
+            </span>
+
+            <span className="text-zinc-600">
+              {safeProduct.rating.rate}
+              {' '}
+              ({safeProduct.rating.count} reviews)
+            </span>
+          </div>
+
+          {/*Price*/}
+          <p className="text-5xl font-bold text-zinc-900 mb-8">
+            ${safeProduct.price}
+          </p>
+
+          {/*Description*/}
+          <p className="text-zinc-600 leading-relaxed mb-10">
+            {safeProduct.description}
+          </p>
+
+          {/* Add To Cart */}
+          <button
+            className="
+              bg-pink-500
+              hover:bg-pink-600
+              transition
+              text-white
+              py-4
+              rounded-2xl
+              text-lg
+              font-semibold
+            "
+          >
+            Add To Cart
+          </button>
+
+        </div>
+      </div>
+    </section>
   )
 }
 
