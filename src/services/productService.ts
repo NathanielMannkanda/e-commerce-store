@@ -26,3 +26,14 @@ export const getProductById = async (
   return response.json()
 }
 
+export const getCategories = async (): Promise<string[]> => {
+  const response = await fetch(
+    `${BASE_URL}/products/categories`
+  )
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch categories')
+  }
+
+  return response.json()
+}
