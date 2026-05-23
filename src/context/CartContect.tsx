@@ -1,6 +1,7 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useState,
   type ReactNode,
 } from 'react'
@@ -30,7 +31,20 @@ export const CartProvider = ({
   children,
 }: CartProviderProps) => {
 
-  const [cartItems, setCartItems] = useState<CartItem[]>([])
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    const storedCart = localStorage.getItem('cart')
+
+    return storedCart
+      ? JSON.parse(storedCart)
+      : []
+  })
+
+  useEffect(() => {
+    localStorage.setItem(
+      'cart',
+      JSON.stringify(cartItems)
+    )
+  }, [cartItems])
 
   const addToCart = (product: Product) => {
 
