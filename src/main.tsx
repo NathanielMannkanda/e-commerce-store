@@ -1,13 +1,15 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { CartProvider } from './context/CartContect.tsx'
 import './index.css'
 import App from './App.tsx'
+import React from 'react'
+import { Toaster } from 'react-hot-toast'
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+  <React.StrictMode>
     <CartProvider>
+      <Toaster position="top-right" />
       <App />
     </CartProvider>
-  </StrictMode>,
+  </React.StrictMode>,
 )

@@ -8,6 +8,7 @@ import {
 
 import type { Product } from '../types/product'
 import type { CartItem } from '../types/cart'
+import toast from 'react-hot-toast'
 
 interface CartContextType {
   cartItems: CartItem[]
@@ -48,34 +49,46 @@ export const CartProvider = ({
 
   const addToCart = (product: Product) => {
 
-    setCartItems((prevItems) => {
+  const existingItem = cartItems.find(
+    (item) => item.id === product.id
+  )
 
-      const existingItem = prevItems.find(
-        (item) => item.id === product.id
-      )
-
-      if (existingItem) {
-        return prevItems.map((item) =>
-          item.id === product.id
-            ? {
-                ...item,
-                quantity: item.quantity + 1,
-              }
-            : item
-        )
-      }
-
-      return [
-        ...prevItems,
-        {
-          ...product,
-          quantity: 1,
-        },
-      ]
-    })
+  if (existingItem) {
+    toast.success(`Updated ${product.title} quantity`)
+  } else {
+    toast.success(`${product.title} added to cart`)
   }
 
+  setCartItems((prevItems) => {
+
+    const existingItem = prevItems.find(
+      (item) => item.id === product.id
+    )
+
+    if (existingItem) {
+      return prevItems.map((item) =>
+        item.id === product.id
+          ? {
+              ...item,
+              quantity: item.quantity + 1,
+            }
+          : item
+      )
+    }
+
+    return [
+      ...prevItems,
+      {
+        ...product,
+        quantity: 1,
+      },
+    ]
+  })
+}
+
   const removeFromCart = (id: number) => {
+    toast.error('Item removed from cart')
+
   setCartItems((prevItems) =>
     prevItems.filter((item) => item.id !== id)
   )
