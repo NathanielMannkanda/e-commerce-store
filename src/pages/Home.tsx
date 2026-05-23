@@ -7,6 +7,7 @@ import {
 } from "../services/productService"
 
 import ProductCard from "../components/ProductCard"
+import ProductSkeleton from "../components/ProductSkeleton"
 
 const Home = () => {
   const [products, setProducts] = useState<Product[]>([])
@@ -114,9 +115,12 @@ const Home = () => {
 
       {/* Loading */}
       {loading ? (
-        <p className="text-lg text-zinc-500">
-          Loading products...
-        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+          
+          {Array.from({ length: 8 }).map((_, index) => (
+            <ProductSkeleton key={index} />
+          ))}
+        </div>
       ) : (
 
         /* Products */
