@@ -1,8 +1,122 @@
+import { useCart } from "../context/CartContect"
+
 const Cart = () => {
+  const {
+    cartItems,
+    removeFromCart,
+    increaseQuanitity,
+    decreaseQuantity,
+  } = useCart()
+
+  const totalPrice = cartItems.reduce(
+    (total, item) => 
+      total + item.price * item.quantity,
+    0
+  )
+
+  if (cartItems.length === 0) {
+    return (
+      <section className="max-w-4xl mx-auto px-6 py-16">
+        <div className="bg-white rounded-3xl p-12 text-center shadow-sm">
+          <h1 className="text-4xl font-bold mb-4">
+            Your cart is empty
+          </h1>
+
+          <p className="text-zinc-500"> 
+            Add some beautiful products to your cart.
+          </p>
+
+        </div>
+      </section>
+    )
+  }
+
   return (
-    <div className="p-10 text-3xl">
-      Cart Page
-    </div>
+    <section className="max-w-7xl mx-auto px-6 py-12">
+      <h1 className="text-5xl ">
+        Shopping Cart
+      </h1>
+
+      <div className="grid grid-col-1 lg:grid-cols-3 gap-8">
+        {/*Cart Item*/}
+        <div className="lg:col-span-2 spacey-y-6">
+          {cartItems.map((item) => (
+            <article 
+              key={item.id}
+              className="bg-white rounded-3xl p-6 shadow-sm flex gap-6"
+            >
+              {/*Imgs*/}
+              <div>
+                <img 
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              {/*Info*/}
+              <div className="flex-1">
+                <h2 className="text-xl font-semibold mb-3">
+                  {item.title}
+                </h2>
+
+                <p className="text-2xl font-bold text-pink-500 mb-5">
+                  ${item.price}
+                </p>
+
+                {/*Quantity Controls*/}
+                <div className="flex items-center gap-4 border-t-2 pt-2"> 
+                  <button onClick={() => decreaseQuantity(item.id)}
+                    className="w-10 h-10 rounded-full bg-pink-100 hover:bg-pink-200 transition">
+                    -
+                  </button>
+
+                  <span className="text-lg font-medium">
+                    {item.quantity}
+                  </span>
+
+                  <button 
+                    onClick={() => increaseQuanitity(item.id)}
+                    className="w-10 h-10 rounded-full bg-pink-100 hover:bg-pink-200 transition">
+                    +
+                  </button>
+
+                  <button 
+                    onClick={() => removeFromCart(item.id)}
+                    className="ml-6 text-red-500 hover:text-red-600">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/*Summary*/}
+        <aside className="bg-white rounded-3xl p-8 shadow-sm h-fit">
+          <h2 className="text-3xl font-bold mb-8">
+            Order Summary
+          </h2>
+
+          <div className="flex justify-between mb-6">
+            <span className="text-zinc-600">
+              Total
+            </span>
+
+            <span className="text-3xl font-bold">
+              ${totalPrice.toFixed(2)}
+            </span>
+
+          </div>
+
+          <button className="w-full bg-pink-500 hover:bg-pink-600 transition text-white py-4 rounded-2xl font-semibold text-lg">
+            Proceed To Checkout
+          </button>
+
+        </aside>
+        
+      </div>
+    </section>
   )
 }
 
