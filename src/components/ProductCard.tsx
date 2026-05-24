@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import type { Product } from "../types/product";
+import { motion } from "framer-motion";
 
 interface ProductCardProps {
   product: Product
@@ -10,7 +11,15 @@ const ProductCard = ({ product }: ProductCardProps) => {
   return(
     <>
       <Link to={`/product/${product.id}`}>
-        <article className="bg-white rounded-3xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 hover:translate-y-1 h-full flex flex-col">
+        <motion.article 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          whileHover={{
+            y: -8,
+            scale: 1.02,
+          }}
+          className="bg-white rounded-3xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 hover:translate-y-1 h-full flex flex-col">
 
           {/*Product Image*/}
           <div className="h-56 flex items-center justify-center mb-6">
@@ -49,7 +58,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
           </div>
 
-        </article>
+        </motion.article>
       </Link>
     </>
   )

@@ -7,6 +7,8 @@ import type { Product } from "../types/product"
 import { getProductById } from "../services/productService"
 import { useCart } from "../context/CartContect"
 
+import { motion } from "framer-motion"
+
 
 const ProductDetails = () => {
   const { id } = useParams()
@@ -54,7 +56,11 @@ const ProductDetails = () => {
 
   return (
     <section className="max-w-7xl mx-auto px-6 py-12">
-      <div className="bg-white rounded-3xl shadow-sm p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
+      <motion.div 
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="bg-white rounded-3xl shadow-sm p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
         <div>
           <img 
             src={safeProduct.image}
@@ -114,7 +120,7 @@ const ProductDetails = () => {
           </button>
 
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

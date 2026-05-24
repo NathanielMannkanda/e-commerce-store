@@ -1,4 +1,5 @@
 import { useCart } from "../context/CartContect"
+import { motion } from "framer-motion"
 
 const Cart = () => {
   const {
@@ -33,7 +34,7 @@ const Cart = () => {
 
   return (
     <section className="max-w-7xl mx-auto px-6 py-12">
-      <h1 className="text-5xl ">
+      <h1 className="text-5xl mb-4 ">
         Shopping Cart
       </h1>
 
@@ -41,9 +42,12 @@ const Cart = () => {
         {/*Cart Item*/}
         <div className="lg:col-span-2 spacey-y-6">
           {cartItems.map((item) => (
-            <article 
+            <motion.article 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.3 }}
               key={item.id}
-              className="bg-white rounded-3xl p-6 shadow-sm flex gap-6"
+              className="bg-white rounded-3xl p-6 shadow-sm flex gap-6 mb-3"
             >
               {/*Imgs*/}
               <div>
@@ -88,7 +92,7 @@ const Cart = () => {
                   </button>
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
 
