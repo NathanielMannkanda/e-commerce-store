@@ -8,13 +8,15 @@ import {
 
 import ProductCard from "../components/ProductCard"
 import ProductSkeleton from "../components/ProductSkeleton"
+import { useSearch } from "../context/SearchContext"
 
 const Home = () => {
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
   const [categories, setCategories] = useState<string[]>([])
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const [searchTerm, setSearchTerm] = useState('')
+  const { searchTerm } = useSearch()
+
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -53,19 +55,11 @@ const Home = () => {
 
       {/* Filters */}
       <div
-        className="flex flex-col lg:flex-row gap-6 justify-between items-start lg:items-center mb-10"
+        className="flex flex-col lg:flex-row gap-6 justify-between items-center lg:items-center mb-10"
       >
 
         {/* Search */}
-        <input
-          type="text"
-          placeholder="Search products..."
-          value={searchTerm}
-          onChange={(e) =>
-            setSearchTerm(e.target.value)
-          }
-          className=" w-full lg:max-w-md px-5 py-3 rounded-full border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 dark:bg-zinc-900 dark:text-white dark:border-zinc-700"
-        />
+        
 
         {/* Categories */}
         <div className="flex flex-wrap gap-3">
