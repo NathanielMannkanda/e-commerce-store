@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContect'
+import { useTheme } from '../context/ThemeContext'
 
 const Navbar = () => {
   const { cartItems } = useCart()
+  const { darkMode, toggleDarkMode } = useTheme()
 
   return(
-    <header className='bg-white shadow-sm border-b border-pink-100'>
+    <header className='bg-white dark:bg-zinc-900 shadow-sm border-b border-pink-100 dark:border-zinc-800'>
       <nav className='max-w-7xl mx-auto px-6 py-4  flex items-center justify-between gap-6'>
 
         {/*Logo*/}
@@ -20,7 +22,7 @@ const Navbar = () => {
           <input 
             type="text" 
             placeholder="Search products" 
-            className='w-full px-4 py-2.5 rounded-full border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300' 
+            className='w-full px-4 py-2.5 rounded-full border border-pink-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-pink-300 dark:text-white' 
           />
         </div>
 
@@ -31,6 +33,23 @@ const Navbar = () => {
         >
           Cart ({cartItems.length})
         </Link>
+
+        {/*Theme changer */}
+        <button
+          onClick={toggleDarkMode}
+          className="
+            px-4
+            py-2
+            rounded-full
+            bg-pink-100
+            hover:bg-pink-200
+            dark:bg-zinc-800
+            dark:hover:bg-zinc-700
+            transition
+          "
+        >
+          {darkMode ? '☀️' : '🌙'}
+        </button>
 
 
 

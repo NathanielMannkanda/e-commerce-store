@@ -18,7 +18,7 @@ const Cart = () => {
   if (cartItems.length === 0) {
     return (
       <section className="max-w-4xl mx-auto px-6 py-16">
-        <div className="bg-white rounded-3xl p-12 text-center shadow-sm">
+        <div className="bg-white dark:bg-zinc-900 rounded-3xl p-12 text-center shadow-sm">
           <h1 className="text-4xl font-bold mb-4">
             Your cart is empty
           </h1>
@@ -33,8 +33,8 @@ const Cart = () => {
   }
 
   return (
-    <section className="max-w-7xl mx-auto px-6 py-12">
-      <h1 className="text-5xl mb-4 ">
+    <section className="max-w-7xl mx-auto px-6 py-12  ">
+      <h1 className="text-5xl mb-4 dark:text-white ">
         Shopping Cart
       </h1>
 
@@ -47,7 +47,7 @@ const Cart = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
               key={item.id}
-              className="bg-white rounded-3xl p-6 shadow-sm flex gap-6 mb-3"
+              className="bg-white dark:bg-zinc-900 rounded-3xl p-6 shadow-sm flex gap-6 mb-3"
             >
               {/*Imgs*/}
               <div>
@@ -60,7 +60,7 @@ const Cart = () => {
 
               {/*Info*/}
               <div className="flex-1">
-                <h2 className="text-xl font-semibold mb-3">
+                <h2 className="text-xl font-semibold mb-3 dark:text-white">
                   {item.title}
                 </h2>
 
@@ -75,13 +75,13 @@ const Cart = () => {
                     -
                   </button>
 
-                  <span className="text-lg font-medium">
+                  <span className="text-lg font-medium dark:text-white">
                     {item.quantity}
                   </span>
 
                   <button 
                     onClick={() => increaseQuanitity(item.id)}
-                    className="w-10 h-10 rounded-full bg-pink-100 hover:bg-pink-200 transition">
+                    className="w-10 h-10 rounded-full bg-pink-100 hover:bg-pink-200 transition ">
                     +
                   </button>
 
@@ -97,17 +97,17 @@ const Cart = () => {
         </div>
 
         {/*Summary*/}
-        <aside className="bg-white rounded-3xl p-8 shadow-sm h-fit">
-          <h2 className="text-3xl font-bold mb-8">
+        <aside className="bg-white dark:bg-zinc-900 rounded-3xl p-8 shadow-sm h-fit">
+          <h2 className="text-3xl font-bold mb-8 dark:text-white">
             Order Summary
           </h2>
 
           <div className="flex justify-between mb-6">
-            <span className="text-zinc-600">
+            <span className="text-zinc-600 dark:text-white">
               Total
             </span>
 
-            <span className="text-3xl font-bold">
+            <span className="text-3xl font-bold dark:text-white">
               ${totalPrice.toFixed(2)}
             </span>
 

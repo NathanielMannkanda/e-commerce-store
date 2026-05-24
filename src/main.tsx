@@ -4,12 +4,15 @@ import './index.css'
 import App from './App.tsx'
 import React from 'react'
 import { Toaster } from 'react-hot-toast'
+import { ThemeProvider } from './context/ThemeContext.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <CartProvider>
-      <Toaster position="top-right" />
-      <App />
-    </CartProvider>
+    <ThemeProvider>
+      <CartProvider>
+        <Toaster position="top-right" />
+        <App />
+      </CartProvider>
+    </ThemeProvider>
   </React.StrictMode>,
 )

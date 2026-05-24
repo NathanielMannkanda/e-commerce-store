@@ -60,7 +60,7 @@ const ProductDetails = () => {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bg-white rounded-3xl shadow-sm p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
+        className="bg-white dark:bg-zinc-900 rounded-3xl shadow-sm p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
         <div>
           <img 
             src={safeProduct.image}
@@ -75,7 +75,7 @@ const ProductDetails = () => {
             {safeProduct.category}
           </span>
 
-          <h1 className="text-4xl font-bold text-zinc-800 mb-6">
+          <h1 className="text-4xl font-bold text-zinc-800 dark:text-white mb-6">
             {safeProduct.title}
           </h1>
 
@@ -85,7 +85,7 @@ const ProductDetails = () => {
               ★
             </span>
 
-            <span className="text-zinc-600">
+            <span className="text-zinc-600 dark:text-zinc-400">
               {safeProduct.rating.rate}
               {' '}
               ({safeProduct.rating.count} reviews)
@@ -98,7 +98,7 @@ const ProductDetails = () => {
           </p>
 
           {/*Description*/}
-          <p className="text-zinc-600 leading-relaxed mb-10">
+          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-10">
             {safeProduct.description}
           </p>
 

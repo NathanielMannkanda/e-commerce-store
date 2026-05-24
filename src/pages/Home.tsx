@@ -64,7 +64,7 @@ const Home = () => {
           onChange={(e) =>
             setSearchTerm(e.target.value)
           }
-          className=" w-full lg:max-w-md px-5 py-3 rounded-full border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-300"
+          className=" w-full lg:max-w-md px-5 py-3 rounded-full border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 dark:bg-zinc-900 dark:text-white dark:border-zinc-700"
         />
 
         {/* Categories */}
@@ -76,8 +76,8 @@ const Home = () => {
               px-5 py-2 rounded-full transition
 
         ${selectedCategory === 'all'
-                ? 'bg-pink-500 text-white'
-                : 'bg-white hover:bg-pink-100'
+                ? 'bg-pink-500 text-white '
+                : 'bg-white hover:bg-pink-100 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-700'
               }
       `}
           >
@@ -100,7 +100,7 @@ const Home = () => {
 
           ${selectedCategory === category
                   ? 'bg-pink-500 text-white'
-                  : 'bg-white hover:bg-pink-100'
+                  : 'bg-white hover:bg-pink-100 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-700'
                 }
         `}
             >

@@ -11,7 +11,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <main className='min-h-screen bg-pink-50 text-zinc-800'>
+      <main className='min-h-screen bg-pink-50 text-zinc-800 dark:bg-zinc-800'>
 
         <Navbar />
 
