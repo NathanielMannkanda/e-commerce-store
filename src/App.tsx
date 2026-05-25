@@ -6,6 +6,7 @@ import Cart from './pages/Cart'
 import ProductDetails from './pages/ProductDetails'
 import NotFound from './pages/NotFound'
 import Navbar from './components/Navbar'
+import Checkout from './pages/Checkout'
 
 function App() {
 
@@ -19,6 +20,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/checkout" element={<Checkout />} /> 
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

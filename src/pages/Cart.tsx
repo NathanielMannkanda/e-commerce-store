@@ -1,5 +1,6 @@
 import { useCart } from "../context/CartContect"
 import { motion } from "framer-motion"
+import { Link } from "react-router-dom"
 
 const Cart = () => {
   const {
@@ -113,9 +114,11 @@ const Cart = () => {
 
           </div>
 
-          <button className="w-full bg-pink-500 hover:bg-pink-600 transition text-white py-4 rounded-2xl font-semibold text-lg">
+          <Link 
+            to="/checkout"
+            className="block text-center mt-6 bg-pink-500 hover:bg-pink-600 text-white py-4 rounded-2xl transition font-medium">
             Proceed To Checkout
-          </button>
+          </Link>
 
         </aside>
         
