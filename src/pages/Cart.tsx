@@ -124,6 +124,8 @@ const Cart = () => {
         
       </div>
     </section>
+
+    
   )
 }
 

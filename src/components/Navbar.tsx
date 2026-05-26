@@ -13,7 +13,16 @@ const Navbar = () => {
       <nav className='max-w-7xl mx-auto px-6 py-4  flex items-center justify-between gap-6'>
 
         {/*Logo*/}
-        <Link to="/">
+        <Link 
+          to="/"
+          className='flex items-center'
+        >
+          <img 
+            src="./cat-logo.png" 
+            alt="cat-logo.png" 
+            className='h-20 w-20'
+
+          />
           <h1 className='text-2xl font-bold text-pink-500'>
             Kit-Kommerce
           </h1>
@@ -30,6 +39,14 @@ const Navbar = () => {
           />
         </div>
 
+        {/*Orders Button*/}
+        <Link
+          to="/orders"
+          className="px-4 py-2 rounded-full bg-white dark:bg-zinc-900 border border-pink-200 dark:border-zinc-700 hover:bg-pink-100 dark:hover:bg-zinc-800 transition font-medium dark:text-white"
+        >
+          Orders
+        </Link>
+
         {/* Cart Button */}
         <Link
           to="/cart"
@@ -45,6 +62,9 @@ const Navbar = () => {
             px-4
             py-2
             rounded-full
+            h-12
+            items-center
+            justify-center
             bg-pink-100
             hover:bg-pink-200
             dark:bg-zinc-800
@@ -52,7 +72,17 @@ const Navbar = () => {
             transition
           "
         >
-          {darkMode ? '☀️' : '🌙'}
+          {darkMode ? 
+              <img 
+                src='./sun-icon.png' 
+                className='h-5 dark:invert'
+              /> 
+            :
+             <img 
+              src='./moon-icon.png' 
+              className='h-5'
+              />
+            }
         </button>
 
 

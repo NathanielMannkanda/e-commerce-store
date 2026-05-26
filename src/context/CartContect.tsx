@@ -20,6 +20,8 @@ interface CartContextType {
   increaseQuanitity: (id: number) => void
 
   decreaseQuantity: (id: number) => void
+
+  clearCart: () => void
 }
 
 const CartContext = createContext<CartContextType | null>(null)
@@ -122,6 +124,10 @@ const decreaseQuantity = (id: number) => {
   )
 }
 
+const clearCart = () => {
+  setCartItems([])
+}
+
   return (
     <CartContext.Provider
       value={{
@@ -130,6 +136,7 @@ const decreaseQuantity = (id: number) => {
         removeFromCart,
         increaseQuanitity,
         decreaseQuantity,
+        clearCart,
       }}
     >
       {children}

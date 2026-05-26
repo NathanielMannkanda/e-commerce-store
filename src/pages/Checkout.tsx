@@ -4,15 +4,24 @@ import toast from 'react-hot-toast'
 
 import { useCart } from '../context/CartContect'
 
+import { useNavigate } from 'react-router-dom'
+import { useOrders } from '../context/OrdersContext'
+
 const Checkout = () => {
 
-  const { cartItems } = useCart()
+  const { 
+    cartItems,
+    clearCart,
+   } = useCart()
 
-  const [loading, setLoading] =
-    useState(false)
+  const [loading, setLoading] = useState(false)
 
-  const [orderPlaced, setOrderPlaced] =
-    useState(false)
+
+  // eslint-disable-next-line
+  const [orderId, setOrderId] = useState('')
+  const navigate = useNavigate()
+
+  const { createOrder } = useOrders()
 
   const totalPrice = cartItems.reduce(
     (total, item) =>
@@ -34,60 +43,30 @@ const Checkout = () => {
 
     setLoading(false)
 
-    setOrderPlaced(true)
+    const fakeOrderId =
+      Math.random()
+        .toString(36)
+        .substring(2, 10)
+        .toUpperCase()
+    
+    setOrderId(fakeOrderId)
+
+    createOrder(cartItems, totalPrice)
+
+    clearCart()
 
     toast.success('Order placed successfully!')
+
+    navigate('/orders')
   }
 
-  if (orderPlaced) {
-    return (
-      <section
-        className="min-h-screen flex items-center justify-center px-6"
-      >
-
-        <motion.div
-          initial={{
-            opacity: 0,
-            scale: 0.8,
-          }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-          }}
-          className="bg-white dark:bg-zinc-900 p-12 rounded-3xl shadow-sm text-center max-w-lg w-full"
-        >
-
-          <div className="text-6xl mb-6">
-            🎉
-          </div>
-
-          <h1
-            className="text-4xl font-bold mb-4"
-          >
-            Order Confirmed
-          </h1>
-
-          <p
-            className="text-zinc-500 dark:text-zinc-400
-            "
-          >
-            Thank you for your purchase.
-          </p>
-
-        </motion.div>
-
-      </section>
-    )
-  }
 
   return (
     <section
-      className="max-w-7xl mx-auto px-6 py-10"
-    >
+      className="max-w-7xl mx-auto px-6 py-10 ">
 
       <h1
-        className="text-4xl font-bold mb-10"
-      >
+        className="text-4xl font-bold mb-10 ">
         Checkout
       </h1>
 
