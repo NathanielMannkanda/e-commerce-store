@@ -17,8 +17,7 @@ const Checkout = () => {
   const [loading, setLoading] = useState(false)
 
 
-  // eslint-disable-next-line
-  const [orderId, setOrderId] = useState('')
+
   const navigate = useNavigate()
 
   const { createOrder } = useOrders()
@@ -42,14 +41,7 @@ const Checkout = () => {
     )
 
     setLoading(false)
-
-    const fakeOrderId =
-      Math.random()
-        .toString(36)
-        .substring(2, 10)
-        .toUpperCase()
-    
-    setOrderId(fakeOrderId)
+  
 
     createOrder(cartItems, totalPrice)
 
