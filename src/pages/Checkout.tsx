@@ -225,7 +225,7 @@ const Checkout = () => {
         isOpen={showConfirm}
         title="Confirm Your Order"
         message={`You're about to place an order totaling $${totalPrice.toFixed(2)}. Please confirm to continue.`}
-        note="This is a demo store — none of the information you entered will actually be used or processed."
+        note="This is a demo store, none of the information you entered will actually be used or processed."
         confirmLabel="Place Order"
         cancelLabel="Go Back"
         loading={loading}

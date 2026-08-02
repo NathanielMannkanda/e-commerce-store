@@ -22,7 +22,7 @@ const Navbar = () => {
           <img
             src="./cat-logo.png"
             alt="cat-logo.png"
-            className='h-9 w-9 sm:h-20 sm:w-20 shrink-0'
+            className='h-7 w-7 sm:h-7 sm:w-7 shrink-0'
 
           />
           <h1 className='text-base sm:text-2xl font-bold text-pink-500 truncate'>
