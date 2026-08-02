@@ -38,7 +38,7 @@ const ProductDetails = () => {
 
   if (loading){
     return(
-    <div className="p-10 text-lg text-zinc-500">
+    <div className="p-6 sm:p-10 text-lg text-zinc-500">
       Loading product...
     </div>
     )
@@ -46,7 +46,7 @@ const ProductDetails = () => {
 
   if (!product){
     return(
-    <div className="p-10 text-lg text-zinc-500">
+    <div className="p-6 sm:p-10 text-lg text-zinc-500">
       Product not found
     </div>
     )
@@ -55,17 +55,17 @@ const ProductDetails = () => {
   const safeProduct = product
 
   return (
-    <section className="max-w-7xl mx-auto px-6 py-12">
-      <motion.div 
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bg-white dark:bg-zinc-900 rounded-3xl shadow-sm p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
+        className="bg-white dark:bg-zinc-900 rounded-3xl shadow-sm p-5 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
         <div>
-          <img 
+          <img
             src={safeProduct.image}
             alt={safeProduct.title}
-            className="h-100 object-contain"
+            className="h-64 sm:h-80 md:h-100 w-full object-contain"
           />
         </div>
 
@@ -75,7 +75,7 @@ const ProductDetails = () => {
             {safeProduct.category}
           </span>
 
-          <h1 className="text-4xl font-bold text-zinc-800 dark:text-white mb-6">
+          <h1 className="text-2xl sm:text-4xl font-bold text-zinc-800 dark:text-white mb-6">
             {safeProduct.title}
           </h1>
 
@@ -93,7 +93,7 @@ const ProductDetails = () => {
           </div>
 
           {/*Price*/}
-          <p className="text-5xl font-bold text-zinc-900 mb-8">
+          <p className="text-3xl sm:text-5xl font-bold text-zinc-900 dark:text-white mb-8">
             ${safeProduct.price}
           </p>
 

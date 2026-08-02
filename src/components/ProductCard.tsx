@@ -19,10 +19,10 @@ const ProductCard = ({ product }: ProductCardProps) => {
             y: -8,
             scale: 1.02,
           }}
-          className="bg-white rounded-3xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 hover:translate-y-1 h-full flex flex-col dark:bg-zinc-900">
+          className="bg-white rounded-3xl p-4 sm:p-5 shadow-sm hover:shadow-xl transition-all duration-300 hover:translate-y-1 h-full flex flex-col dark:bg-zinc-900">
 
           {/*Product Image*/}
-          <div className="h-56 flex items-center justify-center mb-6">
+          <div className="h-40 sm:h-56 flex items-center justify-center mb-4 sm:mb-6">
             <img 
               src={product.image}
               alt={product.title}

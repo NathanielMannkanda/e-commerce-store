@@ -6,15 +6,17 @@ import { useCart } from '../context/CartContect'
 
 import { useNavigate } from 'react-router-dom'
 import { useOrders } from '../context/OrdersContext'
+import ConfirmModal from '../components/ConfirmModal'
 
 const Checkout = () => {
 
-  const { 
+  const {
     cartItems,
     clearCart,
    } = useCart()
 
   const [loading, setLoading] = useState(false)
+  const [showConfirm, setShowConfirm] = useState(false)
 
 
 
@@ -28,11 +30,16 @@ const Checkout = () => {
     0
   )
 
-  const handleCheckout = async (
+  const handleCheckout = (
     e: React.FormEvent
   ) => {
 
     e.preventDefault()
+
+    setShowConfirm(true)
+  }
+
+  const confirmOrder = async () => {
 
     setLoading(true)
 
@@ -41,7 +48,8 @@ const Checkout = () => {
     )
 
     setLoading(false)
-  
+
+    setShowConfirm(false)
 
     createOrder(cartItems, totalPrice)
 
@@ -55,15 +63,15 @@ const Checkout = () => {
 
   return (
     <section
-      className="max-w-7xl mx-auto px-6 py-10 ">
+      className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 ">
 
       <h1
-        className="text-4xl font-bold mb-10 ">
+        className="text-3xl sm:text-4xl font-bold mb-6 sm:mb-10 ">
         Checkout
       </h1>
 
       <div
-        className="grid lg:grid-cols-2 gap-10"
+        className="grid lg:grid-cols-2 gap-6 sm:gap-10"
       >
 
         {/* Form */}
@@ -77,7 +85,7 @@ const Checkout = () => {
             x: 0,
           }}
           onSubmit={handleCheckout}
-          className="bg-white dark:bg-zinc-900 rounded-3xl p-8 shadow-sm space-y-6 dark:text-white"
+          className="bg-white dark:bg-zinc-900 rounded-3xl p-5 sm:p-8 shadow-sm space-y-6 dark:text-white"
         >
 
           <div>
@@ -132,12 +140,9 @@ const Checkout = () => {
 
           <button
             type="submit"
-            disabled={loading}
             className="w-full bg-pink-500 hover:bg-pink-600 text-white py-4 rounded-2xl transition font-medium"
           >
-            {loading
-              ? 'Processing...'
-              : 'Place Order'}
+            Place Order
           </button>
 
         </motion.form>
@@ -152,7 +157,7 @@ const Checkout = () => {
             opacity: 1,
             x: 0,
           }}
-          className="bg-white dark:bg-zinc-900 rounded-3xl p-8 shadow-sm h-fit dark:text-white"
+          className="bg-white dark:bg-zinc-900 rounded-3xl p-5 sm:p-8 shadow-sm h-fit dark:text-white"
         >
 
           <h2
@@ -215,6 +220,18 @@ const Checkout = () => {
         </motion.div>
 
       </div>
+
+      <ConfirmModal
+        isOpen={showConfirm}
+        title="Confirm Your Order"
+        message={`You're about to place an order totaling $${totalPrice.toFixed(2)}. Please confirm to continue.`}
+        note="This is a demo store — none of the information you entered will actually be used or processed."
+        confirmLabel="Place Order"
+        cancelLabel="Go Back"
+        loading={loading}
+        onConfirm={confirmOrder}
+        onCancel={() => setShowConfirm(false)}
+      />
 
     </section>
   )
