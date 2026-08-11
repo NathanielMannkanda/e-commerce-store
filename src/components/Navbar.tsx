@@ -56,9 +56,16 @@ const Navbar = () => {
           {/* Cart Button */}
           <Link
             to="/cart"
-            className='bg-pink-500 hover:bg-pink-600 transition text-white px-5 py-2.5 rounded-full font-medium'
+            className='relative bg-pink-500 hover:bg-pink-600 transition text-white px-3 py-2 rounded-full font-medium text-sm whitespace-nowrap'
           >
-            Cart ({cartItems.length})
+            <img
+              className='h-5 w-5'
+              src={CartIcon}
+              alt="Cart" />
+
+            <span className='absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold bg-white text-pink-600 border border-pink-500 dark:bg-zinc-900 dark:text-white dark:border-zinc-700'>
+              {cartItems.length}
+            </span>
           </Link>
 
           {/*Theme changer */}
