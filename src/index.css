@@ -2,10 +2,20 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  @apply bg-pink-50;
+}
+
+html.dark {
+  @apply bg-zinc-800;
+}
+
 body {
   @apply bg-pink-50 text-zinc-900 transition-colors duration-300;
 }
 
 .dark body {
-  @apply bg-zinc-950 text-white;
+  @apply bg-zinc-800 text-white;
 }
